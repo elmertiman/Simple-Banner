@@ -91,12 +91,12 @@ After activation, check:
 ## 📋 System Requirements
 
 ### Minimum Requirements
-- WordPress: 6.0+ (Tested up to 6.8)
+- WordPress: 6.0+ (Tested up to 7.2)
 - PHP: 7.4+
 - MySQL: 5.6+
 
 ### Recommended
-- WordPress: 6.8+
+- WordPress: 7.2+
 - PHP: 8.0+
 - MySQL: 8.0+
 
