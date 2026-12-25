@@ -148,6 +148,11 @@
             // When an image is selected
             this.mediaFrame.on('select', function() {
                 var attachment = self.mediaFrame.state().get('selection').first().toJSON();
+                attachment = self.normalizeAttachment(attachment);
+
+                if (!attachment.id || !attachment.url) {
+                    return;
+                }
                 
                 if (self.currentImageItem) {
                     // Update existing image
@@ -162,6 +167,24 @@
             this.mediaFrame.open();
         },
         
+        /**
+         * Normalize media modal attachment data for WordPress 7.1+ client-side processing.
+         */
+        normalizeAttachment: function(attachment) {
+            var normalized = attachment || {};
+            var fullSize = normalized.sizes && normalized.sizes.full ? normalized.sizes.full : null;
+
+            if (!normalized.url && fullSize && fullSize.url) {
+                normalized.url = fullSize.url;
+            }
+
+            if (!normalized.url && normalized.sizes && normalized.sizes.large && normalized.sizes.large.url) {
+                normalized.url = normalized.sizes.large.url;
+            }
+
+            return normalized;
+        },
+
         /**
          * Add new image item
          */

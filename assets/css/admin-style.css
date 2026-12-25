@@ -53,6 +53,8 @@
     font-size: 24px;
     width: 24px;
     height: 24px;
+    display: inline-block;
+    line-height: 1;
 }
 
 /* Image Preview */
@@ -142,6 +144,14 @@
     width: 16px;
     height: 16px;
     margin-top: 0;
+    display: inline-block;
+    line-height: 1;
+}
+
+/* WordPress 7.1+ list tables use th for the title column */
+.post-type-simple_banner .wp-list-table .column-shortcode,
+.post-type-simple_banner .wp-list-table .column-images {
+    vertical-align: middle;
 }
 
 .banner-image-actions .delete-image {

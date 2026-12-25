@@ -27,7 +27,7 @@ class Simple_Banner_Admin {
      */
     public function updated_messages($messages) {
         $post = get_post();
-        $post_date = ($post instanceof WP_Post) ? strtotime($post->post_date) : current_time('timestamp');
+        $post_date = ($post instanceof WP_Post) ? strtotime($post->post_date) : time();
         $revision_id = isset($_GET['revision']) ? absint(wp_unslash($_GET['revision'])) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         
         $messages['simple_banner'] = array(

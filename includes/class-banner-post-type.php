@@ -75,6 +75,7 @@ class Simple_Banner_Post_Type {
             'exclude_from_search'   => true,
             'publicly_queryable'    => false,
             'capability_type'       => 'post',
+            'randomable'            => false,
         );
         
         register_post_type('simple_banner', $args);

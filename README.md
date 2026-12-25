@@ -1,5 +1,17 @@
 # Simple Banner - WordPress Bootstrap 5 Carousel Plugin
 
+**Current Version:** `1.2.0` (Tag: `v.1.2.0`) | **Requires WordPress:** `6.0+` (Tested up to `7.2`) | **Requires PHP:** `7.4+` | **Bootstrap:** `5.3.3`
+
+### Versions
+
+| Version | Tag | Summary of Changes |
+| --- | --- | --- |
+| **1.2.0** *(Current)* | `v.1.2.0` | WordPress 7.2 compatibility: updated `Tested up to` header, `wp_get_wp_version()` checks, Dashicons enqueue for metabox controls, media-modal attachment fallbacks for client-side processing, `randomable` CPT opt-out, and removal of deprecated `current_time( 'timestamp' )`. |
+| **1.1.0** | `v.1.1.0` | WordPress 6.0–6.8 & PHP 8.x compatibility, Bootstrap 5.3.3 with `defer` & conditional loading, `wp_unique_id()` multi-instance support, custom inline SVG arrow controls (`.sb-arrow-icon`), Media Library alt text & eager/lazy loading, `simple_banner_always_enqueue_assets` & `simple_banner_html` filters, admin asset scoping & i18n, passive touch/keyboard JS, and security/escaping hardening. |
+| **1.0.0** | `v1.0.0` | Initial release with Bootstrap 5 carousel integration, multiple banner instances, Media Library upload, drag & drop sorting, active/inactive toggle, deletion, customizable control/indicator colors, autoplay options, and shortcode system. |
+
+See [Changelog](#changelog) below for the full per-version breakdown.
+
 ## Features
 
 ✅ **Multiple Banner Instances** - Create unlimited banner carousels, each with its own unique shortcode (and safe multiple-use on the same page)  
@@ -121,7 +133,7 @@ simple-banner/
 
 ## Requirements
 
-- WordPress 6.0 or higher (Tested up to 6.8)
+- WordPress 6.0 or higher (Tested up to 7.2)
 - PHP 7.4 or higher
 - Modern web browser with JavaScript enabled
 
@@ -187,6 +199,15 @@ A: Currently, the plugin supports images and links. Captions may be added in a f
 A: Yes! Use the shortcode block in Gutenberg, or shortcode widget in page builders like Elementor, WPBakery, etc.
 
 ## Changelog
+
+### Version 1.2.0 (Current)
+- Updated WordPress compatibility headers (`Requires at least: 6.0`, `Tested up to: 7.2`, `Requires PHP: 7.4`)
+- Uses `wp_get_wp_version()` when available for WordPress 6.7+ version checks
+- Enqueues Dashicons on banner admin screens so metabox controls keep working after WordPress 7.2 moved menu/bar icons to SVGs
+- Normalizes Media Library selections for WordPress 7.1+ client-side image processing
+- Marks the banner post type as not `randomable` so WordPress 7.2 `/random/` redirects skip banner records
+- Replaced deprecated `current_time( 'timestamp' )` with `time()`
+- Hardened admin Dashicons sizing and banner list-table column alignment for WordPress 7.1+ list table markup
 
 ### Version 1.1.0
 - Updated WordPress compatibility headers (`Requires at least: 6.0`, `Tested up to: 6.8`, `Requires PHP: 7.4`) and added `Domain Path: /languages`

@@ -4,11 +4,11 @@
  * Plugin Name: Simple Banner
  * Plugin URI: https://wp-simple-components.com/simple-banner
  * Description: A Bootstrap 5 carousel banner plugin with multiple instances, image management, and customizable controls
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires at least: 6.0
- * Tested up to: 6.8
+ * Tested up to: 7.2
  * Requires PHP: 7.4
- * Author: Your Name
+ * Author: Elmer Timan
  * Author URI: https://wp-simple-components.com
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('SIMPLE_BANNER_VERSION', '1.1.0');
+define('SIMPLE_BANNER_VERSION', '1.2.0');
 define('SIMPLE_BANNER_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('SIMPLE_BANNER_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('SIMPLE_BANNER_PLUGIN_BASENAME', plugin_basename(__FILE__));
@@ -115,7 +115,7 @@ class Simple_Banner
     public function enqueue_frontend_scripts()
     {
         // Script arguments compatible with WordPress 6.3+ strategy API
-        $script_args = version_compare(get_bloginfo('version'), '6.3', '>=')
+        $script_args = version_compare($this->get_wordpress_version(), '6.3', '>=')
             ? array('in_footer' => true, 'strategy' => 'defer')
             : true;
 
@@ -189,11 +189,15 @@ class Simple_Banner
             wp_enqueue_script('jquery-ui-sortable');
         }
 
+        // Dashicons remain available for metabox controls after WordPress 7.2
+        // moved admin menu/bar icons to inline SVGs.
+        wp_enqueue_style('dashicons');
+
         // Admin styles
         wp_enqueue_style(
             'simple-banner-admin-style',
             SIMPLE_BANNER_PLUGIN_URL . 'assets/css/admin-style.css',
-            array(),
+            array('dashicons'),
             SIMPLE_BANNER_VERSION
         );
 
@@ -223,6 +227,23 @@ class Simple_Banner
             'deactivate_text' => __('Deactivate', 'simple-banner'),
             'copied_text'     => __('Shortcode copied!', 'simple-banner'),
         ));
+    }
+
+    /**
+     * Get the running WordPress version.
+     *
+     * Prefers wp_get_wp_version() (WordPress 6.7+) so filtered bloginfo values
+     * cannot break script-strategy or compatibility checks.
+     *
+     * @return string
+     */
+    private function get_wordpress_version()
+    {
+        if (function_exists('wp_get_wp_version')) {
+            return wp_get_wp_version();
+        }
+
+        return get_bloginfo('version');
     }
 
     /**
